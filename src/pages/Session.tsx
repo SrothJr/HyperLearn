@@ -25,6 +25,7 @@ import { Button, Code, Pill, Bar } from '../components/ui'
 import { Choices, Confidence } from '../components/Question'
 import { Tutor } from '../components/Tutor'
 import { WhyThis } from '../components/WhyThis'
+import { SpeechNotice } from '../components/SpeechNotice'
 import { LOOP_EXPLANATIONS, LOOP_PRACTICE, LOOP_WARMUP, type PracticeItem } from '../mock/data'
 import { usePrefs } from '../store/prefs'
 import { useProgress } from '../store/progress'
@@ -297,6 +298,7 @@ function ExplainBack({ onNext }: { onNext: (text: string) => void }) {
         )}
         <span className="text-sm text-muted">You can edit the transcript before continuing.</span>
       </div>
+      <SpeechNotice stt={stt} />
       <div className="mt-8 flex flex-wrap justify-between gap-3">
         <Button variant="ghost" onClick={() => onNext('')}>Skip for now</Button>
         <Button size="lg" onClick={() => onNext(text)} disabled={!text.trim()}>

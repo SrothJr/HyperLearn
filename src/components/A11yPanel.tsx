@@ -26,7 +26,7 @@ export function PrefSwitch({ id, label, hint, checked, onChange }: { id: string;
   )
 }
 
-export function Segmented<T extends string>({ label, value, onChange, options }: { label: string; value: T; onChange: (v: T) => void; options: { value: T; label: ReactNode; style?: React.CSSProperties }[] }) {
+export function Segmented<T extends string>({ label, value, onChange, options, cols }: { label: string; value: T; onChange: (v: T) => void; options: { value: T; label: ReactNode; style?: React.CSSProperties }[]; cols?: number }) {
   return (
     <fieldset className="py-3">
       <legend className="mb-2 font-semibold">{label}</legend>
@@ -36,14 +36,14 @@ export function Segmented<T extends string>({ label, value, onChange, options }:
         onValueChange={(v) => v && onChange(v as T)}
         aria-label={label}
         className="grid gap-2"
-        style={{ gridTemplateColumns: `repeat(${Math.min(options.length, 4)}, minmax(0, 1fr))` }}
+        style={{ gridTemplateColumns: `repeat(${cols ?? Math.min(options.length, 4)}, minmax(0, 1fr))` }}
       >
         {options.map((o) => (
           <ToggleGroup.Item
             key={o.value}
             value={o.value}
             style={o.style}
-            className="min-h-11 rounded-xl border-2 border-line bg-surface px-2 text-sm font-semibold data-[state=on]:border-primary data-[state=on]:bg-primary-soft data-[state=on]:text-primary"
+            className="min-h-11 min-w-0 break-words rounded-xl border-2 border-line bg-surface px-2 py-1 text-sm font-semibold leading-tight data-[state=on]:border-primary data-[state=on]:bg-primary-soft data-[state=on]:text-primary"
           >
             {o.label}
           </ToggleGroup.Item>
@@ -98,12 +98,13 @@ export function DisplaySettings({ compact = false }: { compact?: boolean }) {
       />
       <Segmented<FontChoice>
         label="Reading font"
+        cols={2}
         value={p.font}
         onChange={(font) => p.set({ font })}
         options={[
           { value: 'atkinson', label: 'Hyperlegible', style: { fontFamily: 'Atkinson Hyperlegible' } },
           { value: 'lexend', label: 'Lexend', style: { fontFamily: 'Lexend' } },
-          { value: 'dyslexic', label: 'OpenDyslexic', style: { fontFamily: 'OpenDyslexic', fontSize: '0.75rem' } },
+          { value: 'dyslexic', label: 'OpenDyslexic', style: { fontFamily: 'OpenDyslexic', fontSize: '0.8rem' } },
           { value: 'system', label: 'System', style: { fontFamily: 'system-ui' } },
         ]}
       />

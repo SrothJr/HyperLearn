@@ -3,6 +3,7 @@ import { ArrowRight, Mic, RotateCcw, Square, Timer, MessagesSquare, Sparkles } f
 import { Button, Card, Loading, PageHeader, Pill } from '../components/ui'
 import { Segmented } from '../components/A11yPanel'
 import { useSTT } from '../hooks/useSpeech'
+import { SpeechNotice } from '../components/SpeechNotice'
 import { delay, streamText } from '../mock/api'
 
 const QUESTIONS = {
@@ -82,6 +83,7 @@ export function Interview() {
           <Button variant="ghost" onClick={() => setAnswer(kind === 'technical' ? SAMPLE : 'In my second year I got stuck on a group project because our code kept crashing. I asked a senior for a code review and we found the bug together.')}>Use sample answer</Button>
           <Button variant="ghost" onClick={() => { setAnswer(''); setFb(null) }}><RotateCcw size={16} aria-hidden /> Re-answer</Button>
         </div>
+        <SpeechNotice stt={stt} />
         <div className="mt-6 flex justify-end">
           <Button size="lg" disabled={answer.trim().length < 20 || busy} onClick={getFeedback}>
             Get feedback <ArrowRight size={20} aria-hidden />

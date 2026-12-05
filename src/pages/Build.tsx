@@ -6,6 +6,7 @@ import { motion } from 'motion/react'
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, HelpCircle, Mic, Play, Square, Wand2, XCircle, AlertTriangle, ShieldCheck, FileAudio } from 'lucide-react'
 import { AuthorshipLabel, Button, Card, Loading, PageHeader, Pill } from '../components/ui'
 import { Tutor } from '../components/Tutor'
+import { SpeechNotice } from '../components/SpeechNotice'
 import { BUILD_TASK } from '../mock/data'
 import { BUILD_LADDER, delay, interpretDescription, runTests, type TestResult } from '../mock/api'
 import { useSTT } from '../hooks/useSpeech'
@@ -143,12 +144,13 @@ export function Build() {
                 </select>
               </>
             ) : (
-              <Pill>Voice input isn't supported in this browser. Typing works the same.</Pill>
+              null
             )}
             <Button variant="secondary" onClick={simulateVoice} disabled={busy === 'listening'}>
               <FileAudio size={18} aria-hidden /> Use a sample voice clip
             </Button>
           </div>
+          <SpeechNotice stt={stt} showUnsupported />
           {(stt.listening || busy === 'listening') && (
             <p className="mt-4 flex items-center gap-2 font-semibold text-danger" role="status">
               <span className="h-3 w-3 animate-pulse rounded-full bg-danger" aria-hidden /> Listening… transcript appears live below
@@ -297,6 +299,7 @@ export function Build() {
               Use sample answer
             </Button>
           </div>
+          <SpeechNotice stt={oralStt} />
           <label htmlFor="oral" className="sr-only">Your explanation</label>
           <textarea id="oral" value={oral} onChange={(e) => setOral(e.target.value)} rows={4} className="mt-4 w-full rounded-2xl border-2 border-line bg-surface p-4 text-lg" placeholder="Because…" />
           {oralResult && (

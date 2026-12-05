@@ -4,6 +4,7 @@ import { Bot, BookOpen, Flag, Mic, Send, X, ChevronUp } from 'lucide-react'
 import { Button } from './ui'
 import { streamText } from '../mock/api'
 import { useSTT } from '../hooks/useSpeech'
+import { SpeechNotice } from './SpeechNotice'
 import { cn } from '../lib/cn'
 
 interface Msg {
@@ -190,6 +191,7 @@ export function Tutor({
                 <Send size={18} aria-hidden />
               </Button>
             </form>
+            <SpeechNotice stt={stt} />
           </div>
         </Dialog.Content>
       </Dialog.Portal>

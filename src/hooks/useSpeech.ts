@@ -58,16 +58,31 @@ type SR = {
   stop: () => void
   onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal: boolean }> }) => void) | null
   onend: (() => void) | null
-  onerror: ((e: unknown) => void) | null
+  onerror: ((e: { error?: string }) => void) | null
+}
+
+const STT_ERRORS: Record<string, string> = {
+  network: "Voice input needs the browser's online speech service, which this browser blocks (common in Brave). Try Chrome or Edge, or just type.",
+  'not-allowed': 'Microphone access is blocked. Allow the mic for this site in your browser settings, or type instead.',
+  'service-not-allowed': "This browser doesn't allow speech recognition here. Try Chrome or Edge, or type instead.",
+  'audio-capture': 'No microphone was found. Plug one in, or type instead.',
+  'no-speech': "Didn't catch anything. Check your mic and try again.",
+  'language-not-supported': "That speech language isn't supported in this browser. Switch language, or type instead.",
 }
 
 /** Speech-to-text (FR-9). Falls back gracefully when the browser lacks support. */
 export function useSTT(onText: (t: string) => void) {
   const [listening, setListening] = useState(false)
+  const [error, setError] = useState<string | null>(null)
   const ref = useRef<SR | null>(null)
   const w = typeof window !== 'undefined' ? (window as unknown as Record<string, unknown>) : {}
   const Ctor = (w.SpeechRecognition || w.webkitSpeechRecognition) as (new () => SR) | undefined
-  const supported = !!Ctor
+  // Brave exposes the API but blocks the speech service, so it fails instantly.
+  const isBrave = typeof navigator !== 'undefined' && 'brave' in navigator
+  const supported = !!Ctor && !isBrave
+  const unsupportedReason = isBrave
+    ? "Voice input isn't available in Brave (it blocks the speech service). Open this page in Chrome or Edge to speak, or type instead."
+    : "Voice input isn't supported in this browser. Chrome or Edge support it; typing works the same."
 
   const start = useCallback(
     (lang = 'en-IN') => {
@@ -82,10 +97,18 @@ export function useSTT(onText: (t: string) => void) {
         onText(text)
       }
       r.onend = () => setListening(false)
-      r.onerror = () => setListening(false)
+      r.onerror = (e) => {
+        setListening(false)
+        if (e?.error && e.error !== 'aborted') setError(STT_ERRORS[e.error] ?? `Voice input stopped (${e.error}). You can type instead.`)
+      }
       ref.current = r
-      r.start()
-      setListening(true)
+      setError(null)
+      try {
+        r.start()
+        setListening(true)
+      } catch {
+        setError('Voice input could not start. Try again, or type instead.')
+      }
     },
     [Ctor, onText],
   )
@@ -93,5 +116,5 @@ export function useSTT(onText: (t: string) => void) {
     ref.current?.stop()
     setListening(false)
   }, [])
-  return { start, stop, listening, supported }
+  return { start, stop, listening, supported, error, unsupportedReason }
 }
