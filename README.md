@@ -14,7 +14,7 @@ HyperLearn is an AI-powered adaptive learning platform for practical, job-ready 
 
 ## Try it
 
-**Live demo:** _add your Netlify URL here_
+**Live demo:** _https://hyperlearn-ai.netlify.app/_
 
 Press **Shift + D** (or the small **Demo** button, bottom left) to open the **Demo guide**, which jumps to any scene of the walkthrough and can reset the demo.
 
