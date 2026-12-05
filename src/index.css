@@ -22,7 +22,7 @@
   --primary-hover: #2f32b8;
   --primary-ink: #ffffff;
   --primary-soft: #e8e8fd;
-  --teal: #0b7a70;
+  --teal: #08665d;
   --teal-soft: #dcf3f0;
   --amber: #8a5a00;
   --amber-soft: #fdf1d6;
@@ -221,3 +221,6 @@ html { scroll-padding-top: 5rem; }
 /* CodeMirror tweaks for readability */
 .cm-editor { font-size: 0.95rem; border-radius: 0.75rem; }
 .cm-editor.cm-focused { outline: 3px solid var(--focus) !important; outline-offset: 2px; }
+
+/* Page titles receive programmatic focus for screen readers; no ring needed on non-interactive headings */
+[data-page-title]:focus { outline: none; }

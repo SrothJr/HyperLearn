@@ -446,12 +446,22 @@ export function Session() {
   const [adaptation, setAdaptation] = useState<{ id: string } | null>(null)
   const [adapted, setAdapted] = useState(false)
   const adaptationOffered = useRef(false)
+  const pendingAdapt = useRef<string | null>(null)
   const [tutorOpen, setTutorOpen] = useState(false)
   const [nudge, setNudge] = useState(false)
   const nudgesShown = useRef(0)
   const [, setHintLevel] = useState(0)
 
   const go = useCallback(() => setIdx((i) => Math.min(i + 1, queue.length - 1)), [queue.length])
+  // After a missed item, the suggestion appears when the learner presses Continue (never covers feedback)
+  const next = useCallback(() => {
+    if (pendingAdapt.current) {
+      setAdaptation({ id: pendingAdapt.current })
+      pendingAdapt.current = null
+      return
+    }
+    go()
+  }, [go])
 
   // Focus heading on every stage change
   useEffect(() => {
@@ -506,7 +516,7 @@ export function Session() {
           evidence: [`${w} of the last ${Math.min(3, w + 1)} loop items incorrect`, 'Worked examples helped you on if/else last week', `Block ${blockMin} min → 10 min`],
           accepted: null,
         })
-        setTimeout(() => setAdaptation({ id }), 700)
+        pendingAdapt.current = id
       }
     }
   }
@@ -529,6 +539,7 @@ export function Session() {
   const declineAdaptation = () => {
     if (adaptation) resolveAdaptation(adaptation.id, false)
     setAdaptation(null)
+    go()
   }
 
   const progressStages: Stage[] = queue.filter((s) => s.kind !== 'intro' && s.kind !== 'done')
@@ -626,7 +637,7 @@ export function Session() {
                 label={`Practice ${practiceNum} of ${practiceTotal}`}
                 onResult={(c, conf) => onResult(stage.item, c, conf)}
                 onHint={() => setTutorOpen(true)}
-                onNext={go}
+                onNext={next}
               />
             )}
 

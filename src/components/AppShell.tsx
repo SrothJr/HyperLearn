@@ -71,7 +71,7 @@ export function AppShell() {
 
   const linkCls = ({ isActive }: { isActive: boolean }) =>
     cn(
-      'inline-flex min-h-11 items-center gap-2 rounded-xl px-3 text-[0.95rem] font-semibold transition-colors',
+      'inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-xl px-3 text-[0.95rem] font-semibold transition-colors',
       isActive ? 'bg-primary-soft text-primary' : 'text-muted hover:bg-surface-2 hover:text-ink',
     )
 
@@ -83,7 +83,7 @@ export function AppShell() {
           <Link to="/home" aria-label="HyperLearn home" className="rounded-lg">
             <Logo />
           </Link>
-          <nav aria-label="Main" className="ml-4 hidden flex-1 items-center gap-1 xl:flex">
+          <nav aria-label="Main" className="ml-2 hidden flex-1 items-center gap-0.5 xl:flex">
             {NAV.map((n) => (
               <NavLink key={n.to} to={n.to} className={linkCls}>
                 <n.Icon size={18} aria-hidden /> {t(n.k)}
@@ -91,9 +91,11 @@ export function AppShell() {
             ))}
           </nav>
           <div className="ml-auto flex items-center gap-2">
-            <NavLink to="/mentor" className={(s) => cn(linkCls(s), 'hidden lg:inline-flex')}>
-              <Users size={18} aria-hidden /> {t('mentor')}
-            </NavLink>
+            <span className="hidden 2xl:block">
+              <NavLink to="/mentor" className={linkCls}>
+                <Users size={18} aria-hidden /> {t('mentor')}
+              </NavLink>
+            </span>
             <LangToggle />
             <A11yPanel />
             <Link
@@ -105,7 +107,7 @@ export function AppShell() {
             </Link>
             <Dialog.Root open={open} onOpenChange={setOpen}>
               <Dialog.Trigger asChild>
-                <Button variant="secondary" size="sm" className="w-11 px-0 xl:hidden" aria-label="Open menu">
+                <Button variant="secondary" size="sm" className="w-11 shrink-0 px-0" aria-label="Open menu">
                   <Menu aria-hidden />
                 </Button>
               </Dialog.Trigger>

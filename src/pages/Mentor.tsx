@@ -9,10 +9,11 @@ import { cn } from '../lib/cn'
 function cellStyle(v: number) {
   // Sequential single-hue scale (teal), text colour flips for contrast
   if (v === 0) return { background: 'var(--surface-2)', color: 'var(--ink-muted)' }
-  const pct = Math.round(15 + v * 75)
+  const strong = v > 0.5
+  const pct = Math.round(strong ? 86 + (v - 0.5) * 28 : 8 + v * 44)
   return {
     background: `color-mix(in oklab, var(--teal) ${pct}%, var(--surface))`,
-    color: v > 0.55 ? 'var(--surface)' : 'var(--ink)',
+    color: strong ? 'var(--surface)' : 'var(--ink)',
   }
 }
 

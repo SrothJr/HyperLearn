@@ -138,7 +138,7 @@ export function A11yPanel({ triggerClassName, compactTrigger = false }: { trigge
       <Dialog.Trigger asChild>
         <Button variant="secondary" size="sm" className={cn(triggerClassName)} aria-label={t('display')}>
           <Accessibility size={20} aria-hidden />
-          {!compactTrigger && <span className="hidden sm:inline">{t('display')}</span>}
+          {!compactTrigger && <span className="hidden sm:inline xl:hidden 2xl:inline">{t('display')}</span>}
         </Button>
       </Dialog.Trigger>
       <Dialog.Portal>
