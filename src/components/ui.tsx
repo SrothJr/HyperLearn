@@ -8,7 +8,7 @@ type Variant = 'primary' | 'secondary' | 'ghost' | 'soft' | 'danger'
 type Size = 'sm' | 'md' | 'lg'
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed select-none whitespace-nowrap'
+  'inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-colors [&_svg]:shrink-0 disabled:opacity-50 disabled:cursor-not-allowed select-none whitespace-nowrap'
 const variants: Record<Variant, string> = {
   primary: 'bg-primary text-on-primary hover:bg-primary-hover shadow-card',
   secondary: 'bg-surface text-ink border-2 border-line hover:border-primary hover:text-primary',
