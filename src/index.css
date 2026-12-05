@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   HyperLearn design tokens
+   All colours are CSS variables so themes + accessibility prefs apply
+   instantly, everywhere, without a reload (FR-2).
+------------------------------------------------------------------- */
+
+:root {
+  --scale: 1;
+  --leading: 1.6;
+  --font-body: "Atkinson Hyperlegible", "Noto Sans Bengali", system-ui, sans-serif;
+  --font-display: "Lexend", "Noto Sans Bengali", system-ui, sans-serif;
+
+  --bg: #f7f7fb;
+  --surface: #ffffff;
+  --surface-2: #f0f0f7;
+  --ink: #17172b;
+  --ink-muted: #4f5068;
+  --line: #dcdcea;
+  --primary: #3b3fd8;
+  --primary-hover: #2f32b8;
+  --primary-ink: #ffffff;
+  --primary-soft: #e8e8fd;
+  --teal: #0b7a70;
+  --teal-soft: #dcf3f0;
+  --amber: #8a5a00;
+  --amber-soft: #fdf1d6;
+  --success: #17773b;
+  --success-soft: #def5e5;
+  --danger: #b3261e;
+  --danger-soft: #fbe3e1;
+  --focus: #e8590c;
+  --focus-bg: #fbfaf6;
+  --shadow: 0 1px 2px rgb(23 23 43 / 0.06), 0 4px 16px rgb(23 23 43 / 0.06);
+}
+
+[data-theme="dark"] {
+  --bg: #0f1020;
+  --surface: #181a2e;
+  --surface-2: #22253d;
+  --ink: #ececf6;
+  --ink-muted: #b2b3c9;
+  --line: #34375a;
+  --primary: #8f93ff;
+  --primary-hover: #a9acff;
+  --primary-ink: #0f1020;
+  --primary-soft: #262a52;
+  --teal: #5fd4c8;
+  --teal-soft: #163a3a;
+  --amber: #f5c160;
+  --amber-soft: #3a2f16;
+  --success: #6fd897;
+  --success-soft: #173826;
+  --danger: #ff8f86;
+  --danger-soft: #3d1c1c;
+  --focus: #ffb070;
+  --focus-bg: #14152a;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.25);
+}
+
+[data-theme="contrast"] {
+  --bg: #000000;
+  --surface: #000000;
+  --surface-2: #111111;
+  --ink: #ffffff;
+  --ink-muted: #f0f0f0;
+  --line: #ffffff;
+  --primary: #ffe14d;
+  --primary-hover: #fff07a;
+  --primary-ink: #000000;
+  --primary-soft: #222200;
+  --teal: #7dfcf0;
+  --teal-soft: #002a28;
+  --amber: #ffd36b;
+  --amber-soft: #2a2000;
+  --success: #7dff9f;
+  --success-soft: #002a10;
+  --danger: #ff9b94;
+  --danger-soft: #2a0000;
+  --focus: #00e5ff;
+  --focus-bg: #000000;
+  --shadow: none;
+}
+
+[data-font="lexend"] { --font-body: "Lexend", "Noto Sans Bengali", system-ui, sans-serif; }
+[data-font="dyslexic"] { --font-body: "OpenDyslexic", "Noto Sans Bengali", system-ui, sans-serif; --font-display: "OpenDyslexic", "Noto Sans Bengali", system-ui, sans-serif; }
+[data-font="system"] { --font-body: system-ui, "Noto Sans Bengali", sans-serif; }
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--primary-ink);
+  --color-primary-soft: var(--primary-soft);
+  --color-teal: var(--teal);
+  --color-teal-soft: var(--teal-soft);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-focusbg: var(--focus-bg);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --shadow-card: var(--shadow);
+}
+
+html {
+  font-size: calc(100% * var(--scale));
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: var(--leading);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+p { text-wrap: pretty; }
+
+/* Highly visible focus everywhere (WCAG 2.4.7 / 2.4.11) */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Keep focused items clear of the sticky header (WCAG 2.2 Focus Not Obscured) */
+html { scroll-padding-top: 5rem; }
+
+::selection { background: var(--primary-soft); color: var(--ink); }
+
+/* Reduced motion: device setting OR in-app preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+[data-motion="reduced"] *, [data-motion="reduced"] *::before, [data-motion="reduced"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+/* Reduced visual density: calmer, flatter surfaces */
+[data-density="calm"] .decor { display: none !important; }
+[data-density="calm"] { --shadow: none; }
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  background: var(--primary);
+  color: var(--primary-ink);
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  font-weight: 700;
+}
+.skip-link:focus { top: 1rem; }
+
+/* Read-aloud highlight */
+.tts-active {
+  background: var(--amber-soft);
+  color: var(--ink);
+  border-radius: 4px;
+  box-shadow: 0 0 0 2px var(--amber-soft);
+}
+
+/* Landing gradient mesh (decorative) */
+.mesh {
+  background:
+    radial-gradient(40rem 30rem at 10% 0%, color-mix(in oklab, var(--primary) 22%, transparent), transparent 70%),
+    radial-gradient(36rem 28rem at 95% 10%, color-mix(in oklab, var(--teal) 22%, transparent), transparent 70%),
+    radial-gradient(30rem 24rem at 60% 100%, color-mix(in oklab, #f59e0b 14%, transparent), transparent 70%);
+}
+[data-theme="contrast"] .mesh { background: none; }
+
+.text-gradient {
+  background: linear-gradient(100deg, var(--primary), var(--teal));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+[data-theme="contrast"] .text-gradient { background: none; color: var(--primary); }
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-2) 0%, var(--line) 50%, var(--surface-2) 100%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s linear infinite;
+  border-radius: 0.5rem;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+.caret::after { content: "▍"; margin-left: 1px; animation: blink 1s steps(1) infinite; color: var(--primary); }
+
+/* CodeMirror tweaks for readability */
+.cm-editor { font-size: 0.95rem; border-radius: 0.75rem; }
+.cm-editor.cm-focused { outline: 3px solid var(--focus) !important; outline-offset: 2px; }
