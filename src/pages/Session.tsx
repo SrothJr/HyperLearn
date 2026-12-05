@@ -355,7 +355,7 @@ function Done({ before, after, minutes, adapted }: { before: number; after: numb
         🎉
       </motion.div>
       <h1 tabIndex={-1} data-page-title className="text-3xl font-bold sm:text-4xl">Block complete. Well done.</h1>
-      <p className="mt-3 text-lg text-muted">{minutes} focused minutes on Loops.</p>
+      <p className="mt-3 text-lg text-muted">{minutes} focused minute{minutes === 1 ? '' : 's'} on Loops.</p>
 
       <div className="mx-auto mt-8 max-w-md rounded-3xl border border-line bg-surface p-6 text-left">
         <div className="flex justify-between font-semibold">
@@ -661,7 +661,7 @@ export function Session() {
               />
             )}
 
-            {stage.kind === 'done' && <Done before={before} after={Math.max(comps.loops.mastery, 0.64)} minutes={blockMin - Math.floor(timer.left / 60) || blockMin} adapted={adapted} />}
+            {stage.kind === 'done' && <Done before={before} after={Math.max(comps.loops.mastery, 0.64)} minutes={Math.max(1, Math.ceil((blockMin * 60 - timer.left) / 60))} adapted={adapted} />}
           </motion.div>
         </AnimatePresence>
       </main>
